@@ -24,9 +24,11 @@ class StudentController extends GetxController {
   Future<void> addStudent() async {
     if (nameController.text.trim().isEmpty) return;
 
-    await db.insertStudent(nameController.text.trim());
+    final id = await db.insertStudent(nameController.text.trim());
 
     nameController.clear();
+
+    debugPrint("insert row id: $id.");
 
     loadStudents();
   }
